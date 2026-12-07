@@ -54,5 +54,5 @@ Funciones clave y tiempos (en milisegundos)
 Emparejamiento y compilación
  * En Arduino IDE, selecciona el core de ESP32 para Bluepad32 (esp32 de Bluepad32).
  * Enciende el robot y mantén presionados SHARE + PS en el mando de PS4 hasta que la luz parpadee rápido.
- * Al conectar, la barra de luz del control cambia a verde
+ * Al conectar, la barra de luz del control cambia a verde.
 
