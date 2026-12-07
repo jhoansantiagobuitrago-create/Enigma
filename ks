@@ -30,4 +30,4 @@ Bitácora técnica de ajustes, comportamiento del firmware y observaciones de pr
 ## 5. Próximas mejoras
 * Probar y registrar el comportamiento real bajo carga continua en cancha.
 * Evaluar si conviene ajustar el rango mínimo de giro (`150`) o la duración del pulso de freno (`45 ms`) según el agarre de las llantas.
-* Mantener este archivo actualizado cada vez que modifiques el código.
+ Mantener este archivo actualizado cada vez que modifiques el código.
