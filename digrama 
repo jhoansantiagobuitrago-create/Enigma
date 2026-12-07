@@ -1,0 +1,58 @@
+proyecto de Robot Soccer con ESP32 y Bluepad32 en la placa HC2B.
+# Control de Robot Soccer — ESP32 + Bluepad32 (Placa HC2B)
+
+Firmware en C++ para controlar un robot de **4 motores** (conectados a los canales izquierdo y derecho de drivers **DRV8871** sobre la placa **HC2B**) mediante un mando **PS4 (DualShock 4)** usando **Bluepad32**.
+
+## Diagrama del circuito (Placa HC2B)
+
+```text
+                +-------------------------------+
+                |  BATERÍA LiPo (p. ej. 7.4V)   |
+                +---------------+---------------+
+                                | (Conector XT30 amarillo)
+                                v
+                      +-------------------+
+                      |  SWITCH ON / OFF  |
+                      +---------+---------+
+                                |
+          +---------------------+---------------------+
+          | (Energía de potencia / VIN)               | (Regulador buck verde integrado)
+          v                                           v
++-------------------+                       +-------------------+
+|   4x DRV8871      |                       |  Regulador ~5V    |
+| (MOTIZQ1, MOTIZQ2,|                       | (Módulo verde)    |
+|  MOTDER1, MOTDER2)|                       +---------+---------+
++---------+---------+                                 |
+          |                                           v
+          | (4 conectores blancos de 2 pines)     +-------------------+
+          |                                       | ESP32 (30 PIN)    |
+          |                                       |  - GPIO 26 (M1_IN1)|
+          |                                       |  - GPIO 25 (M1_IN2)|
+          |                                       |  - GPIO 32 (M2_IN1)|
+          |                                       |  - GPIO 33 (M2_IN2)|
+          |                                       |  - GPIO 2  (LED)   |
+          |                                       +---------+---------+
+          |                                                 ^
+          +-------------------------------------------------+
+                      (Señales PWM desde el ESP32)
+
+Mapa de pines y conexiones
+ * Alimentación: batería LiPo conectada al XT30 amarillo y controlada por el switch ON/OFF; alimenta los drivers DRV8871 y el regulador verde para el ESP32.
+ * Motor Izquierdo (ch0 / ch1): GPIO 26 (IN1) y GPIO 25 (IN2) hacia los conectores MIZQ1 / MIZQ2.
+ * Motor Derecho (ch2 / ch3): GPIO 32 (IN1) y GPIO 33 (IN2) hacia los conectores MDER1 / MDER2.
+ * LED indicador: GPIO 2 (fijo al iniciar; parpadea y acelera con la velocidad al conectar el mando).
+ * PWM: 5000 Hz, resolución de 8 bits (0 a 255).
+Controles (Mando PS4)
+ * Círculo: mover adelante (255).
+ * Cuadrado: mover atrás (-255).
+ * Gatillo L2 (brake): girar a la izquierda (proporcional hasta 255).
+ * Gatillo R2 (throttle): girar a la derecha (proporcional hasta 255).
+Funciones clave y tiempos (en milisegundos)
+ * Rampa anti-picos (10 ms): acelera progresivamente para reducir caídas de tensión y reinicios de la ESP32 al mover 4 motores.
+ * Freno automático (45 ms): aplica freno dinámico (255, 255 en ambos pines del canal) al cambiar bruscamente de sentido o desconectar el mando, y luego pasa a reposo (0, 0).
+ * Parpadeo dinámico del LED (250 ms a 45 ms): varía su frecuencia según la velocidad actual de los motores cuando el mando está conectado.
+Emparejamiento y compilación
+ * En Arduino IDE, selecciona el core de ESP32 para Bluepad32 (esp32 de Bluepad32).
+ * Enciende el robot y mantén presionados SHARE + PS en el mando de PS4 hasta que la luz parpadee rápido.
+ * Al conectar, la barra de luz del control cambia a verde
+
